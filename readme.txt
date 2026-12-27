@@ -37,6 +37,7 @@ or during development:
 - `GET  /api/products/{id}` - get a single product (404 if not found)
 - `POST /api/products`      - create a product (JSON body)
 - `GET  /list`              - legacy alias for the list (kept for compatibility)
+- `GET  /`                  - redirects to `/list`
 
 ### Examples
     curl http://localhost:8080/api/products

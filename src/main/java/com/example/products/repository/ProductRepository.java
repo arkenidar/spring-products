@@ -9,6 +9,7 @@ import org.springframework.stereotype.Repository;
 
 import java.sql.PreparedStatement;
 import java.sql.Statement;
+import java.sql.Types;
 import java.util.List;
 import java.util.Optional;
 
@@ -47,8 +48,8 @@ public class ProductRepository {
                     Statement.RETURN_GENERATED_KEYS);
             ps.setString(1, name);
             ps.setString(2, description);
-            ps.setObject(3, availability);
-            ps.setObject(4, price);
+            ps.setObject(3, availability, Types.BIGINT);
+            ps.setObject(4, price, Types.BIGINT);
             return ps;
         }, keyHolder);
 

@@ -16,6 +16,54 @@ live server (uncommitted, running)
 GitHub + local (fast-forwarded to match)
 ```
 
+## Workflows: pros and cons
+
+Two workflows are supported. The scripts (`deploy.sh` + `commit-remote.sh`)
+implement the **test-first** flow, which is the recommended default; the
+original commit-then-deploy flow remains valid when you want pure git.
+
+### Test-first (recommended)
+
+```
+local edits → deploy.sh (build → rsync/scp → restart → smoke test) → commit-remote.sh (commit from the server) → GitHub + local
+```
+
+**Pros**
+
+- You never commit code that hasn't been proven live — history contains no
+  knowingly-broken state.
+- Fast iteration: `rsync`/`scp` is quicker than a full git round-trip per attempt.
+- A failed smoke test is free: fix and re-run, with no `revert`/fix-up commits.
+- The commit records exactly what was actually tested.
+
+**Cons**
+
+- Needs `rsync`/`scp` to the server *and* push access *from* the server.
+- The server tree is left in an uncommitted state during testing (roll back with
+  `git checkout -- .`).
+- Commit authoring/identity come from the server's git config.
+- The server's `core.fileMode=false` means new executables must be committed
+  from your local checkout (see [Notes](#notes)).
+
+### Commit-first (pure git)
+
+```
+local edits → git commit → git push → git pull on the server → build/deploy → smoke test
+```
+
+**Pros**
+
+- Pure git — no `rsync`/`scp` and no extra tooling.
+- Clean, curated history authored on your own machine (identity, signing, etc.).
+- Executable bits are preserved naturally.
+- Works even if the server can only pull (no push access needed there).
+
+**Cons**
+
+- Commits land before the change is proven live, so a broken deploy leaves a
+  bad commit in history.
+- Slower feedback and noisier history (extra fix-up commits after failures).
+
 ## Prerequisites
 
 - An ssh host alias in `~/.ssh/config` (this project uses `contabo2`).

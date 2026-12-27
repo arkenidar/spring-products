@@ -32,6 +32,10 @@ or during development:
 
     mvn spring-boot:run
 
+## Deployment
+See [docs/deployment.md](docs/deployment.md) for the test-first deploy workflow
+(build → rsync/scp to live → smoke test → commit from the server).
+
 ## Endpoints
 - `GET  /api/products`      - list all products
 - `GET  /api/products/{id}` - get a single product (404 if not found)

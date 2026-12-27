@@ -72,6 +72,13 @@ REMOTE=staging CONTEXT_PATH=/ scripts/deploy.sh
 > discards local uncommitted changes. Make sure anything you want to keep is
 > either committed or was part of the change you just deployed.
 
+## Notes
+
+- The server's git config has `core.fileMode=false`, so a commit made on the
+  server won't record the executable bit. If you add an executable file (e.g. a
+  new script), `chmod +x` it and commit it from your local checkout to preserve
+  the mode.
+
 ## Extending the smoke test
 
 The built-in smoke test only checks `GET {CONTEXT_PATH}/list` (non-mutating).

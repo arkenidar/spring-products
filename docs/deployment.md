@@ -60,6 +60,21 @@ Example:
 REMOTE=staging CONTEXT_PATH=/ scripts/deploy.sh
 ```
 
+### `scripts/smoke-test.sh`
+
+Standalone smoke test (also called by `deploy.sh`). Read-only checks.
+
+| Variable       | Default                 | Description                     |
+|----------------|-------------------------|---------------------------------|
+| `REMOTE`       | `contabo2`              | ssh host alias                  |
+| `CONTEXT_PATH` | `/spring`               | servlet context path            |
+| `PUBLIC_URL`   | `https://arkenidar.com` | public base URL (empty to skip) |
+
+```bash
+# run it on its own at any time
+scripts/smoke-test.sh
+```
+
 ### `scripts/commit-remote.sh`
 
 | Variable     | Default                    | Description                   |
@@ -81,10 +96,10 @@ REMOTE=staging CONTEXT_PATH=/ scripts/deploy.sh
 
 ## Extending the smoke test
 
-The built-in smoke test only checks `GET {CONTEXT_PATH}/list` (non-mutating).
-To add checks (e.g. a `POST /api/products` round-trip), append them to the
-`Smoke test` step in `scripts/deploy.sh`. Keep them read-only, or clean up any
-rows you create.
+The smoke test lives in `scripts/smoke-test.sh` and only checks
+`GET {CONTEXT_PATH}/list` (non-mutating). To add checks (e.g. a
+`POST /api/products` round-trip), append them there. Keep them read-only, or
+clean up any rows you create.
 
 ## Rolling back
 

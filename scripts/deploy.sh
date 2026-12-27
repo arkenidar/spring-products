@@ -47,12 +47,7 @@ step "Restart ${SERVICE} and wait ${WAIT_SECONDS}s"
 ssh "${REMOTE}" "systemctl restart '${SERVICE}' && sleep ${WAIT_SECONDS} && systemctl is-active '${SERVICE}'"
 
 step "Smoke test"
-ssh "${REMOTE}" "curl -sf 'http://127.0.0.1:8080${CONTEXT_PATH}/list' >/dev/null" \
-  && echo "OK  internal: http://127.0.0.1:8080${CONTEXT_PATH}/list"
-
-if [ -n "${PUBLIC_URL}" ]; then
-  curl -sf "${PUBLIC_URL}${CONTEXT_PATH}/list" >/dev/null \
-    && echo "OK  public:   ${PUBLIC_URL}${CONTEXT_PATH}/list"
-fi
+export REMOTE CONTEXT_PATH PUBLIC_URL
+"${ROOT_DIR}/scripts/smoke-test.sh"
 
 printf '\nAll good. Commit the tested change from the live server:\n  scripts/commit-remote.sh "your message"\n'
